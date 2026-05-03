@@ -1,0 +1,82 @@
+[gd_scene load_steps=2 format=3 uid="uid://bmt21yiufnkml"]
+
+[ext_resource type="Script" path="res://src/ui/stamina_bar.gd" id="1_3pmoh"]
+
+[node name="ui" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="panel" type="Panel" parent="."]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="label" type="Label" parent="panel"]
+layout_mode = 0
+offset_left = 415.0
+offset_top = 324.0
+offset_right = 1474.0
+offset_bottom = 710.0
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="stamina_bar" type="ProgressBar" parent="."]
+layout_mode = 0
+offset_left = 706.0
+offset_top = 1003.0
+offset_right = 1278.0
+offset_bottom = 1053.0
+script = ExtResource("1_3pmoh")
+
+[node name="timer_panel" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 215.0
+offset_bottom = 67.0
+
+[node name="timer" type="Label" parent="timer_panel"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 3.0
+offset_right = 194.0
+offset_bottom = 60.0
+text = "TIMER:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="score_panel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 1704.0
+offset_top = -4.0
+offset_right = 1922.0
+offset_bottom = 63.0
+
+[node name="score" type="Label" parent="score_panel"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 209.0
+offset_bottom = 72.0
+text = "SCORE:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="stamina_text_panel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 929.0
+offset_top = 968.0
+offset_right = 1078.0
+offset_bottom = 1000.0
+
+[node name="stamina_text_label" type="Label" parent="stamina_text_panel"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -4.0
+offset_right = 154.0
+offset_bottom = 35.0
+text = "SPRINT STAMINA"
+horizontal_alignment = 1
+vertical_alignment = 1

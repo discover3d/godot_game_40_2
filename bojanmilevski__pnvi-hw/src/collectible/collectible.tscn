@@ -1,0 +1,50 @@
+[gd_scene load_steps=12 format=3 uid="uid://c8yw55hj20lss"]
+
+[ext_resource type="Script" path="res://src/collectible/collectible.gd" id="1_hmy1i"]
+[ext_resource type="ArrayMesh" uid="uid://bpuptk72eqooh" path="res://res/models/watermelon.obj" id="2_sxums"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8iglp"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jh5yh"]
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b4rmr"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xq6tw"]
+albedo_color = Color(0, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iwycy"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ilyfw"]
+albedo_color = Color(0.89472, 0.274838, 0.578314, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_haj2x"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_opj1q"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xyayb"]
+
+[node name="area" type="Area3D"]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0.5, 0)
+script = ExtResource("1_hmy1i")
+
+[node name="mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2_sxums")
+surface_material_override/0 = SubResource("StandardMaterial3D_8iglp")
+surface_material_override/1 = SubResource("StandardMaterial3D_jh5yh")
+surface_material_override/2 = SubResource("StandardMaterial3D_b4rmr")
+surface_material_override/3 = SubResource("StandardMaterial3D_xq6tw")
+surface_material_override/4 = SubResource("StandardMaterial3D_iwycy")
+surface_material_override/5 = SubResource("StandardMaterial3D_ilyfw")
+surface_material_override/6 = SubResource("StandardMaterial3D_haj2x")
+surface_material_override/7 = SubResource("StandardMaterial3D_opj1q")
+
+[node name="collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_xyayb")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,70 @@
+[gd_scene load_steps=10 format=3 uid="uid://ckjynlwv7kbsj"]
+
+[ext_resource type="Script" path="res://src/game/game.gd" id="1_jjljw"]
+[ext_resource type="PackedScene" uid="uid://c8yw55hj20lss" path="res://src/collectible/collectible.tscn" id="2_cblgh"]
+[ext_resource type="Sky" uid="uid://cabqoim350asa" path="res://res/skybox.tres" id="2_t3upm"]
+[ext_resource type="PackedScene" uid="uid://cktp0pvnjlm2b" path="res://src/player/player.tscn" id="3_pcjg0"]
+[ext_resource type="PackedScene" uid="uid://cu27x062qu5mi" path="res://res/park/scene.gltf" id="5_dq1xp"]
+[ext_resource type="PackedScene" uid="uid://bmt21yiufnkml" path="res://src/ui/ui.tscn" id="6_x2cig"]
+
+[sub_resource type="Environment" id="Environment_riphm"]
+background_mode = 2
+sky = ExtResource("2_t3upm")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cvx7w"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0eb5i"]
+
+[node name="game" type="Node3D" node_paths=PackedStringArray("timer")]
+script = ExtResource("1_jjljw")
+collectible_scene = ExtResource("2_cblgh")
+timer = NodePath("timer")
+
+[node name="ui" parent="." instance=ExtResource("6_x2cig")]
+
+[node name="timer" type="Timer" parent="."]
+
+[node name="world" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_riphm")
+
+[node name="light" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 50, 0)
+shadow_enabled = true
+
+[node name="player" parent="." instance=ExtResource("3_pcjg0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.93849)
+
+[node name="park" parent="." instance=ExtResource("5_dq1xp")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, -3.15, 0)
+
+[node name="ground" type="StaticBody3D" parent="."]
+transform = Transform3D(21000, 0, 0, 0, 1, 0, 0, 0, 21000, 0, 0.32, 0)
+
+[node name="collision" type="CollisionShape3D" parent="ground"]
+shape = SubResource("BoxShape3D_cvx7w")
+
+[node name="border" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 2000, 0, 0, 0, 30000, 100, 0, 0)
+
+[node name="collision" type="CollisionShape3D" parent="border"]
+shape = SubResource("BoxShape3D_0eb5i")
+
+[node name="border2" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 2000, 0, 0, 0, 30000, -100, 0, 0)
+
+[node name="collision" type="CollisionShape3D" parent="border2"]
+shape = SubResource("BoxShape3D_0eb5i")
+
+[node name="border3" type="StaticBody3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 30000, 0, 2000, 0, -1, 0, -0.00131134, 0, 0, 100)
+
+[node name="collision" type="CollisionShape3D" parent="border3"]
+shape = SubResource("BoxShape3D_0eb5i")
+
+[node name="border4" type="StaticBody3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 30000, 0, 2000, 0, -1, 0, -0.00131134, 0, 0, -100)
+
+[node name="collision" type="CollisionShape3D" parent="border4"]
+shape = SubResource("BoxShape3D_0eb5i")
+
+[connection signal="timeout" from="timer" to="." method="_on_timer_timeout"]

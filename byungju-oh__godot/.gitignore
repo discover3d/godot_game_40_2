@@ -1,0 +1,89 @@
+# Godot 4 generated files to ignore
+.godot/
+
+# Godot 3 generated files to ignore (legacy)
+.import/
+
+# Binaries
+*.exe
+*.pdb
+*.dll
+*.so
+*.dylib
+
+# Mono-specific ignores
+.mono/
+data_*/
+mono_crash.*.json
+
+# System/tool-specific ignores
+.tmp/
+.import/
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+.settings/
+.loadpath
+.buildpath
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Visual Studio / Visual Studio Code
+.vscode/
+.vs/
+*.user
+*.suo
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.opendb
+*.VC.db
+
+# JetBrains IDEs
+.idea/
+*.sln.iml
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+
+# Export templates and presets
+export_presets.cfg
+*.export
+
+# Addons (uncomment to ignore)
+# addons/
+
+# Translation files (if auto-generated)
+*.translation
+
+# Logs
+*.log
+
+# Temporary files
+*~
+*.temp
+*.tmp
+
+# Custom build outputs
+builds/
+dist/

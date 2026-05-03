@@ -1,0 +1,14 @@
+{
+  "profiles": {
+    "Documents": {
+      "commandName": "Project"
+    },
+    "Godot Engine": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Godot Engine\\godot.exe",
+      "commandLineArgs": "--path . --verbose",
+      "workingDirectory": ".",
+      "nativeDebugging": true
+    }
+  }
+}

@@ -1,0 +1,40 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=4
+
+_global_script_classes=[ {
+"base": "TabContainer",
+"class": "Dock",
+"language": "GDScript",
+"path": "res://Elements/Dock.gd"
+}, {
+"base": "Button",
+"class": "ModularButton",
+"language": "GDScript",
+"path": "res://Elements/ModularTabButton.gd"
+}, {
+"base": "GridContainer",
+"class": "ModularTab",
+"language": "GDScript",
+"path": "res://Elements/ModularTab.gd"
+} ]
+_global_script_class_icons={
+"Dock": "",
+"ModularButton": "",
+"ModularTab": ""
+}
+
+[application]
+
+config/name="Editor-tools"
+config/icon="res://icon.png"
+
+[rendering]
+
+environment/default_environment="res://default_env.tres"

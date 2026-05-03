@@ -1,0 +1,148 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://client/scenes/ui/LoginModal.cs" type="Script" id=1]
+
+[node name="LoginModal" type="PanelContainer"]
+anchor_left = 0.399
+anchor_top = 0.408
+anchor_right = 0.599
+anchor_bottom = 0.605
+margin_left = -162.08
+margin_top = -57.64
+margin_right = 165.92
+margin_bottom = 43.6
+script = ExtResource( 1 )
+StatusLineNode = NodePath("MarginContainer/VBoxContainer/Statusline")
+UsernameInputNode = NodePath("MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer/Username")
+PasswordInputNode = NodePath("MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer2/Password")
+SubmitButtonNode = NodePath("MarginContainer/VBoxContainer/HBoxContainer/LoginSubmit")
+RegisterButtonNode = NodePath("MarginContainer/VBoxContainer/HBoxContainer/Register")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 705.0
+margin_bottom = 307.0
+custom_constants/margin_right = 20
+custom_constants/margin_top = 20
+custom_constants/margin_left = 20
+custom_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+margin_left = 20.0
+margin_top = 20.0
+margin_right = 678.0
+margin_bottom = 280.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Statusline" type="Label" parent="MarginContainer/VBoxContainer"]
+margin_right = 658.0
+margin_bottom = 84.0
+size_flags_vertical = 7
+text = "Welcome"
+align = 1
+valign = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
+margin_left = 137.0
+margin_top = 88.0
+margin_right = 521.0
+margin_bottom = 172.0
+size_flags_horizontal = 4
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/VBoxContainer2"]
+margin_right = 384.0
+margin_bottom = 24.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="UsernameLabel" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer"]
+margin_top = 5.0
+margin_right = 80.0
+margin_bottom = 19.0
+rect_min_size = Vector2( 80, 0 )
+text = "Username"
+
+[node name="Username" type="LineEdit" parent="MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer"]
+margin_left = 84.0
+margin_right = 384.0
+margin_bottom = 24.0
+rect_min_size = Vector2( 300, 0 )
+focus_neighbour_bottom = NodePath("../../HBoxContainer2/Password")
+focus_next = NodePath("../../HBoxContainer2/Password")
+caret_blink = true
+caret_blink_speed = 0.5
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer/VBoxContainer2"]
+margin_top = 28.0
+margin_right = 384.0
+margin_bottom = 52.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="PasswordLabel" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer2"]
+margin_top = 5.0
+margin_right = 80.0
+margin_bottom = 19.0
+rect_min_size = Vector2( 80, 0 )
+text = "Password"
+
+[node name="Password" type="LineEdit" parent="MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer2"]
+margin_left = 84.0
+margin_right = 384.0
+margin_bottom = 24.0
+rect_min_size = Vector2( 300, 0 )
+focus_neighbour_top = NodePath("../../HBoxContainer/Username")
+focus_neighbour_bottom = NodePath("../../../HBoxContainer/LoginSubmit")
+focus_next = NodePath("../../../HBoxContainer/LoginSubmit")
+focus_previous = NodePath("../../HBoxContainer/Username")
+secret = true
+secret_character = "×"
+clear_button_enabled = true
+caret_blink = true
+caret_blink_speed = 0.5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+margin_left = 205.0
+margin_top = 176.0
+margin_right = 453.0
+margin_bottom = 260.0
+size_flags_horizontal = 6
+size_flags_vertical = 3
+
+[node name="LoginSubmit" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+margin_top = 22.0
+margin_right = 100.0
+margin_bottom = 62.0
+rect_min_size = Vector2( 100, 40 )
+focus_neighbour_top = NodePath("../../VBoxContainer2/HBoxContainer2/Password")
+focus_neighbour_right = NodePath("../Register")
+focus_next = NodePath("../Register")
+focus_previous = NodePath("../../VBoxContainer2/HBoxContainer2/Password")
+size_flags_horizontal = 6
+size_flags_vertical = 6
+text = "Login"
+
+[node name="ButtonSpacer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+margin_left = 104.0
+margin_right = 144.0
+margin_bottom = 84.0
+rect_min_size = Vector2( 40, 0 )
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Register" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+margin_left = 148.0
+margin_top = 22.0
+margin_right = 248.0
+margin_bottom = 62.0
+rect_min_size = Vector2( 100, 40 )
+focus_neighbour_left = NodePath("../LoginSubmit")
+focus_neighbour_top = NodePath("../../VBoxContainer2/HBoxContainer2/Password")
+focus_next = NodePath("../../VBoxContainer2/HBoxContainer/Username")
+focus_previous = NodePath("../LoginSubmit")
+size_flags_horizontal = 6
+size_flags_vertical = 6
+text = "Register"

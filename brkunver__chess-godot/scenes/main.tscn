@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://ct4qtwqxvnawy"]
+
+[ext_resource type="PackedScene" uid="uid://balhyj16wyve1" path="res://scenes/game.tscn" id="1_j7hs4"]
+[ext_resource type="PackedScene" uid="uid://b14mty8e4snqp" path="res://scenes/ui.tscn" id="1_po2fv"]
+
+[node name="Main" type="Node"]
+
+[node name="UI" parent="." instance=ExtResource("1_po2fv")]
+
+[node name="Game" parent="." instance=ExtResource("1_j7hs4")]

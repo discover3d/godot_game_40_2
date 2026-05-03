@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bq62jg1ibha83"]
+
+[ext_resource type="AudioStream" uid="uid://b4egfvlvng8qf" path="res://Assets/music/time_for_adventure.mp3" id="1_srfxv"]
+
+[node name="Music" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_srfxv")
+autoplay = true
+bus = &"Music"

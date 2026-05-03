@@ -1,0 +1,395 @@
+HullName: Monitor
+ShipSize: Sloop
+ShipType: Sloop-of-War
+Geometry:
+  Name: Hull
+  Position:
+    x: 0
+    y: 0
+    z: 0
+  Rotation:
+    x: 0
+    y: 0
+    z: 0
+  Scale:
+    x: 1
+    y: 1
+    z: 1
+  NodeMesh:
+    MeshPath: res://LoadedAssets/GeomAssets/terran - sloop monitor.obj
+    SubObjectPath: MonitorHull
+    DoCombine: true
+  SubNodes: []
+CollisionMesh:
+  MeshPath: ''
+  SubObjectPath: ''
+  DoCombine: false
+MovementData:
+  BaseMaxSpeed: 0.9
+  BaseThrust: 0.1
+  BaseBraking: 0.8
+  BaseTurnRate: 30
+TeamColorComponents:
+  Name: TeamColor
+  Position:
+    x: 0
+    y: 0
+    z: 0
+  Rotation:
+    x: 0
+    y: 0
+    z: 0
+  Scale:
+    x: 1
+    y: 1
+    z: 1
+  NodeMesh:
+    MeshPath: res://LoadedAssets/GeomAssets/terran - sloop monitor.obj
+    SubObjectPath: MonitorTeamColor
+    DoCombine: true
+  SubNodes: []
+ComponentSlots:
+  CenterComponentSlots:
+  - ShipSystemCenter
+  - ShipSystemCenter
+  - ShipSystemCenter
+  - ShipSystemCenter
+  - ShipSystemCenter
+  - ShipSystemCenter
+  ForeComponentSlots:
+  - ShipSystem
+  - ShipSystem
+  AftComponentSlots:
+  - ShipSystemAft
+  - ShipSystemAft
+  - ShipSystemAft
+  LeftComponentSlots:
+  - ShipSystem
+  - ShipSystem
+  RightComponentSlots:
+  - ShipSystem
+  - ShipSystem
+WeaponHardpoints:
+- HardpointNode:
+    Name: Fore gun
+    Position:
+      x: 0
+      y: 0.0217
+      z: 0.314448208
+    Rotation:
+      x: 0
+      y: 0
+      z: 0
+    Scale:
+      x: 1
+      y: 1
+      z: 1
+    SubNodes: []
+  TurretHardpoint:
+    DisplayString: Fore fixed gun
+    MinRotation: 180
+    MaxRotation: 180
+    DeadZoneAngles: []
+    TreatAsFixed: false
+    AllowedWeaponTypes:
+    - LightFixedLight
+    LocationOnShip: Fore
+    WeaponAIHint: Main
+    DefaultGroup: 2
+- HardpointNode:
+    Name: Turret1
+    Position:
+      x: 0
+      y: 0.0267
+      z: 0.03
+    Rotation:
+      x: 0
+      y: 0
+      z: 0
+    Scale:
+      x: 1
+      y: 1
+      z: 1
+    SubNodes: []
+  TurretHardpoint:
+    DisplayString: Turret
+    MinRotation: 0
+    MaxRotation: 360
+    DeadZoneAngles:
+    - 0,25
+    - 335,360
+    TreatAsFixed: false
+    AllowedWeaponTypes:
+    - MediumTurret2Light
+    LocationOnShip: Fore
+    WeaponAIHint: Main
+    DefaultGroup: 1
+HullProtection:
+  HullHitpoints: 7500
+  Armour:
+    ForeValue: 150
+    AftValue: 125
+    LeftValue: 150
+    RightValue: 150
+  ReducedArmour:
+    ForeValue: 50
+    AftValue: 40
+    LeftValue: 50
+    RightValue: 50
+  MitigationArmour:
+    ForeValue: 70
+    AftValue: 50
+    LeftValue: 80
+    RightValue: 80
+  ArmourMitigation: 0.2
+Mass: 6
+SkeletonCrew: 4
+OperationalCrew: 14
+MaxCrew: 40
+MaxSpecialCharacters: 3
+Shield:
+  Name: Shield
+  Position:
+    x: 0
+    y: 0.02
+    z: 0
+  Rotation:
+    x: 270
+    y: 180
+    z: 0
+  Scale:
+    x: 0.3
+    y: 0.45
+    z: 0.3
+  SubNodes: []
+MagneticField:
+  Name: MagneticField
+  Position:
+    x: 0
+    y: 0
+    z: 0
+  Rotation:
+    x: 270
+    y: 180
+    z: 0
+  Scale:
+    x: 1
+    y: 1
+    z: 1
+  NodeParticleSystem:
+    ResourcePath: ''
+    Scale:
+      x: 0.1
+      y: 0.3
+    LifetimeFactor: 1.0
+    VelocityFactor: 1.0
+  SubNodes: []
+DamageSmoke:
+  Name: Damage smoke effect
+  Position:
+    x: 0
+    y: 0
+    z: 0
+  Rotation:
+    x: 270
+    y: 180
+    z: 0
+  Scale:
+    x: 0.1
+    y: 0.3
+    z: 0.1
+  NodeParticleSystem:
+    ResourcePath: ''
+    Scale:
+      x: 0.1
+      y: 0.3
+    LifetimeFactor: 1.0
+    VelocityFactor: 1.0
+  SubNodes: []
+EngineExhaustOn:
+  Name: Engine exhaust on
+  Position:
+    x: 0
+    y: 0
+    z: -0.453
+  Rotation:
+    x: -90
+    y: 0
+    z: 0
+  Scale:
+    x: 1
+    y: 1
+    z: 1
+  SubNodes:
+  - Name: Engine exhaust R
+    Position:
+      x: -0.00155
+      y: -0.0015
+      z: -0.0009
+    Rotation:
+      x: 0
+      y: 0
+      z: 0
+    Scale:
+      x: 1
+      y: 1
+      z: 1
+    NodeParticleSystem:
+      ResourcePath: 'res://LoadedAssets/ParticleSystems/EngineExhaust.tscn'
+      Scale:
+        x: 0.5
+        y: 0.5
+      LifetimeFactor: 1.0
+      VelocityFactor: 1.0
+    SubNodes: []  
+  - Name: Engine exhaust L
+    Position:
+      x: 0.00155
+      y: -0.0015
+      z: -0.0009
+    Rotation:
+      x: 0
+      y: 0
+      z: 0
+    Scale:
+      x: 1
+      y: 1
+      z: 1
+    NodeParticleSystem:
+      ResourcePath: 'res://LoadedAssets/ParticleSystems/EngineExhaust.tscn'
+      Scale:
+        x: 0.5
+        y: 0.5
+      LifetimeFactor: 1.0
+      VelocityFactor: 1.0
+    SubNodes: []
+EngineExhaustIdle:
+  Name: Engine exhaust idle
+  Position:
+    x: 0
+    y: 0
+    z: -0.453
+  Rotation:
+    x: -90
+    y: 0
+    z: 0
+  Scale:
+    x: 1
+    y: 1
+    z: 1
+  SubNodes:
+  - Name: Engine exhaust R
+    Position:
+      x: -0.00155
+      y: -0.0015
+      z: -0.00092
+    Rotation:
+      x: 0
+      y: 0
+      z: 0
+    Scale:
+      x: 1.0
+      y: 1.0
+      z: 1.0
+    NodeParticleSystem:
+      ResourcePath: ''
+      Scale:
+        x: 0.025
+        y: 0.025
+      LifetimeFactor: 1.0
+      VelocityFactor: 1.0
+    SubNodes: []
+  - Name: Engine exhaust L
+    Position:
+      x: 0.00155
+      y: -0.0015
+      z: -0.00092
+    Rotation:
+      x: 0
+      y: 0
+      z: 0
+    Scale:
+      x: 1.0
+      y: 1.0
+      z: 1.0
+    NodeParticleSystem:
+      ResourcePath: ''
+      Scale:
+        x: 0.025
+        y: 0.025
+      LifetimeFactor: 1.0
+      VelocityFactor: 1.0
+    SubNodes: []
+EngineExhaustBrake:
+  Name: Engine exhaust brake
+  Position:
+    x: 0
+    y: 0
+    z: -0.453
+  Rotation:
+    x: 90
+    y: 0
+    z: 0
+  Scale:
+    x: 1
+    y: 1
+    z: 1
+  SubNodes:
+  - Name: Engine exhaust R
+    Position:
+      x: -0.0142
+      y: 0.0366
+      z: -0.0011
+    Rotation:
+      x: 0
+      y: 0
+      z: 15
+    Scale:
+      x: 1.0
+      y: 1.0
+      z: 1.0
+    NodeParticleSystem:
+      ResourcePath: ''
+      Scale:
+        x: 0.05
+        y: 0.05
+      LifetimeFactor: 1.0
+      VelocityFactor: 1.0
+    SubNodes: []
+  - Name: Engine exhaust L
+    Position:
+      x: 0.0142
+      y: 0.0366
+      z: -0.0011
+    Rotation:
+      x: 0
+      y: 0
+      z: -15
+    Scale:
+      x: 1.0
+      y: 1.0
+      z: 1.0
+    NodeParticleSystem:
+      ResourcePath: ''
+      Scale:
+        x: 0.05
+        y: 0.05
+      LifetimeFactor: 1.0
+      VelocityFactor: 1.0
+    SubNodes: []
+StatusRing:
+  Name: StatusRing
+  Position:
+    x: 0
+    y: -0.15
+    z: 0.04
+  Rotation:
+    x: 270
+    y: 180
+    z: 0
+  Scale:
+    x: 10
+    y: 10
+    z: 10
+  SubNodes: []
+CarrierModuleData: 
